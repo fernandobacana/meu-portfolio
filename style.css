@@ -1,0 +1,257 @@
+/* ===== cores e medidas ===== */
+:root {
+    --mesa: #eef1f4;      /* fundo, cinza frio tipo mesa de impressora */
+    --tinta: #1c2430;     /* texto principal */
+    --cinza: #5b6676;     /* texto secundário */
+    --linha: #cdd4dc;     /* divisões */
+    --filamento: #b8336a; /* cor de destaque: links e foco */
+
+    --fonte: "Archivo", "DM Sans", system-ui, sans-serif;
+    --largura: 68rem;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--mesa);
+    color: var(--tinta);
+    font-family: var(--fonte);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+}
+
+a {
+    color: var(--filamento);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+a:hover {
+    text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--filamento);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/* link escondido pra quem navega pelo teclado */
+.pular {
+    position: absolute;
+    left: 1rem;
+    top: -3rem;
+    padding: 0.5rem 1rem;
+    background: var(--tinta);
+    color: var(--mesa);
+}
+
+.pular:focus {
+    top: 1rem;
+}
+
+/* ===== topo ===== */
+.topo,
+main,
+.rodape {
+    max-width: var(--largura);
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 5vw, 3rem);
+}
+
+.topo {
+    padding-top: clamp(3rem, 12vh, 7rem);
+    padding-bottom: 3rem;
+}
+
+/* O nome é "impresso" de baixo pra cima, uma camada por vez, como numa impressora 3D.
+   As listras finas do gradiente imitam as linhas de camada da peça. */
+.nome {
+    margin: 0 0 2rem;
+    font-size: clamp(3.2rem, 12vw, 8.5rem);
+    font-weight: 800;
+    font-stretch: 125%;
+    font-variation-settings: "wdth" 125;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        var(--tinta) 0,
+        var(--tinta) 5px,
+        #3a4556 5px,
+        #3a4556 6px
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    animation: imprimir 1.8s steps(22, end) both;
+}
+
+.nome span {
+    display: block;
+}
+
+@keyframes imprimir {
+    from { clip-path: inset(100% 0 0 0); }
+    to   { clip-path: inset(0 0 0 0); }
+}
+
+.intro {
+    max-width: 36rem;
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+    line-height: 1.5;
+}
+
+.status {
+    max-width: 36rem;
+    margin: 0 0 2.5rem;
+    color: var(--cinza);
+}
+
+.menu {
+    display: flex;
+    gap: 1.75rem;
+    flex-wrap: wrap;
+}
+
+.menu a {
+    font-weight: 600;
+}
+
+/* ===== seções ===== */
+.secao {
+    padding: 3.5rem 0;
+    border-top: 1px solid var(--linha);
+}
+
+.secao h2 {
+    margin: 0 0 2rem;
+    font-size: 2rem;
+    font-weight: 700;
+    font-stretch: 112%;
+    font-variation-settings: "wdth" 112;
+    line-height: 1.1;
+}
+
+/* projetos: matéria na esquerda, projetos na direita */
+.grupo {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: 1rem 2rem;
+    padding: 1.5rem 0;
+}
+
+.grupo + .grupo {
+    border-top: 1px dashed var(--linha);
+}
+
+.materia {
+    margin: 0.15rem 0 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--cinza);
+}
+
+.lista {
+    display: grid;
+    gap: 1.75rem;
+}
+
+.projeto h4 {
+    margin: 0 0 0.35rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.projeto p {
+    max-width: 40rem;
+    margin: 0;
+}
+
+.projeto .tec {
+    margin-top: 0.4rem;
+    font-size: 0.95rem;
+    color: var(--cinza);
+}
+
+/* sobre */
+.texto {
+    max-width: 40rem;
+}
+
+.texto p {
+    margin: 0 0 1.25rem;
+}
+
+.fatos {
+    margin: 2rem 0 0;
+    display: grid;
+    gap: 1rem;
+}
+
+.fatos dt {
+    font-weight: 600;
+}
+
+.fatos dd {
+    margin: 0;
+    color: var(--cinza);
+}
+
+/* contato */
+.contatos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.rodape {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    color: var(--cinza);
+    font-size: 0.9rem;
+}
+
+.rodape p {
+    margin: 0;
+}
+
+/* ===== celular ===== */
+@media (max-width: 640px) {
+    .grupo {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .intro {
+        font-size: 1.125rem;
+    }
+}
+
+/* quem pediu menos animação no sistema vê o nome pronto */
+@media (prefers-reduced-motion: reduce) {
+    .nome {
+        animation: none;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
